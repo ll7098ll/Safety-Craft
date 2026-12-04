@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 300" width="1120" height="300" fill="none" role="img" aria-label="복셀 월드 생성 → 플레이어 탐험·상호작용 → 안전 미션·위험 판정 → 안전 히어로 달성">
+  <defs>
+    <marker id="wf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1L10 5L0 9Z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="300" rx="18" fill="#11131B" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1.5"/>
+  <text x="36" y="44" fill="#F8FAFC" font-family="Pretendard, 'Malgun Gothic', -apple-system, sans-serif" font-size="18" font-weight="700">복셀 월드 생성 → 플레이어 탐험·상호작용 → 안전 미션·위험 판정 → 안전 히어로 달성</text>
+  <g transform="translate(36, 72)">
+    <rect width="234" height="196" rx="12" fill="#1C1F2B" stroke="#EA580C" stroke-opacity="0.52" stroke-width="1.2"/>
+    <rect x="16" y="16" width="68" height="22" rx="6" fill="#EA580C" fill-opacity="0.18"/>
+    <text x="50" y="31" fill="#EA580C" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle">STEP 1</text>
+    <text x="16" y="64" fill="#F8FAFC" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14.5" font-weight="700">복셀 월드 · 엔티티 생성</text>
+    <text x="16" y="94" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 캠핑장 지형·텐트·숲 배치</text>
+    <text x="16" y="118" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 모닥불·위험 요소 스폰</text>
+    <text x="16" y="142" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 낮/밤 라이팅 사이클</text>
+    <text x="16" y="178" fill="#71717A" font-family="'JetBrains Mono', monospace" font-size="10.5">src/world/ · entities/</text>
+  </g>
+  <line x1="270" y1="170" x2="300" y2="170" stroke="#EA580C" stroke-width="2" marker-end="url(#wf-arrow)"/>
+  <g transform="translate(304, 72)">
+    <rect width="234" height="196" rx="12" fill="#1C1F2B" stroke="#F59E0B" stroke-opacity="0.52" stroke-width="1.2"/>
+    <rect x="16" y="16" width="68" height="22" rx="6" fill="#F59E0B" fill-opacity="0.18"/>
+    <text x="50" y="31" fill="#F59E0B" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle">STEP 2</text>
+    <text x="16" y="64" fill="#F8FAFC" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14.5" font-weight="700">플레이어 이동 · 조작</text>
+    <text x="16" y="94" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 충돌 감지 및 이동 물리</text>
+    <text x="16" y="118" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 상호작용 대상 하이라이트</text>
+    <text x="16" y="142" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• Web Audio 절차적 효과음</text>
+    <text x="16" y="178" fill="#71717A" font-family="'JetBrains Mono', monospace" font-size="10.5">src/player/ · audio/</text>
+  </g>
+  <line x1="538" y1="170" x2="568" y2="170" stroke="#EA580C" stroke-width="2" marker-end="url(#wf-arrow)"/>
+  <g transform="translate(572, 72)">
+    <rect width="234" height="196" rx="12" fill="#1C1F2B" stroke="#10B981" stroke-opacity="0.52" stroke-width="1.2"/>
+    <rect x="16" y="16" width="68" height="22" rx="6" fill="#10B981" fill-opacity="0.18"/>
+    <text x="50" y="31" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle">STEP 3</text>
+    <text x="16" y="64" fill="#F8FAFC" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14.5" font-weight="700">안전 미션 · 퀴즈 엔진</text>
+    <text x="16" y="94" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 화재·기상·응급 안전 시나리오</text>
+    <text x="16" y="118" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 체력·안전 점수 실시간 판정</text>
+    <text x="16" y="142" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 안전 가이드 피드백 제공</text>
+    <text x="16" y="178" fill="#71717A" font-family="'JetBrains Mono', monospace" font-size="10.5">src/gameplay/</text>
+  </g>
+  <line x1="806" y1="170" x2="836" y2="170" stroke="#EA580C" stroke-width="2" marker-end="url(#wf-arrow)"/>
+  <g transform="translate(840, 72)">
+    <rect width="234" height="196" rx="12" fill="#1C1F2B" stroke="#38BDF8" stroke-opacity="0.52" stroke-width="1.2"/>
+    <rect x="16" y="16" width="68" height="22" rx="6" fill="#38BDF8" fill-opacity="0.18"/>
+    <text x="50" y="31" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle">STEP 4</text>
+    <text x="16" y="64" fill="#F8FAFC" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14.5" font-weight="700">HUD · 웹 라이브 플레이</text>
+    <text x="16" y="94" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 미니맵·미션 트래커 UI</text>
+    <text x="16" y="118" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 결과 리포트 및 재도전</text>
+    <text x="16" y="142" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• GitHub Pages 즉시 플레이</text>
+    <text x="16" y="178" fill="#71717A" font-family="'JetBrains Mono', monospace" font-size="10.5">src/ui/ · Pages</text>
+  </g>
+</svg>

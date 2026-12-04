@@ -1,21 +1,62 @@
-# ⛏️ 세이프티 크래프트 (Safety Craft) - 캠핑 안전 히어로
-
 <div align="center">
 
-![Three.js](https://img.shields.io/badge/Three.js-r170-black?style=for-the-badge&logo=three.js)
-![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![JavaScript](https://img.shields.io/badge/ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
-![WebGL](https://img.shields.io/badge/WebGL-2.0-990000?style=for-the-badge&logo=webgl)
+![Safety Craft · 세이프티 크래프트 Banner](./docs/assets/banner.svg)
 
-**"마인크래프트의 감성과 자유도로 배우는 실전 초등 캠핑 안전 서바이벌!"**  
-웹 브라우저에서 별도 설치 없이 즉시 구동되는 3D 복셀 기반 캠핑 안전 게이미피케이션 교육 프로젝트입니다.
+# Safety Craft · 세이프티 크래프트
 
-[🎮 빠른 시작](#-빠른-시작-및-설치) • [🕹️ 조작법](#️-조작법) • [🛡️ 6대 안전 미션](#️-6대-캠핑-안전-서바이벌-미션) • [⚡ 기술 최적화](#-엔지니어링--성능-최적화-성과) • [📂 프로젝트 구조](#-프로젝트-구조)
+**3D 복셀 기반 초등 캠핑 안전 서바이벌 교육 게임**  
+*3D Voxel Camping Safety Survival Educational Game built with Three.js*
+
+![Three.js](https://img.shields.io/badge/Three.js-3D_Voxel_Engine-000000?style=flat-square&logo=threedotjs&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-Static_Build-646CFF?style=flat-square&logo=vite&logoColor=white) ![Genre](https://img.shields.io/badge/Genre-Safety_EduGame-EA580C?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-EA580C?style=flat-square)](./LICENSE) [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-EA580C?style=flat-square&logo=githubpages&logoColor=white)](https://ll7098ll.github.io/Safety-Craft/)
+
+[🌐 라이브 데모](https://ll7098ll.github.io/Safety-Craft/) · [✨ 핵심 기능](#-핵심-기능) · [🏗️ 아키텍처 & 흐름](#️-아키텍처-및-워크플로) · [📖 상세 문서](#-상세-안내-및-가이드)
 
 </div>
 
 ---
+
+## ✨ 핵심 기능
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f1.svg" width="32" align="left" hspace="10" alt="친숙한 3D 복셀 캠핑장 오픈월드" />
+      <strong>친숙한 3D 복셀 캠핑장 오픈월드</strong><br/><br/>
+      Three.js로 구현한 텐트·모닥불·계곡·숲 지형과 낮·밤 조명 전환 속에서 몰입감 있게 캠핑장을 탐험합니다.
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f2.svg" width="32" align="left" hspace="10" alt="상황별 캠핑 안전 미션 & 퀴즈 시스템" />
+      <strong>상황별 캠핑 안전 미션 & 퀴즈 시스템</strong><br/><br/>
+      모닥불 소화, 텐트 일산화탄소 환기, 계곡 급류 대피, 야생동물 대처 등 핵심 안전 수칙을 게임 미션으로 체득합니다.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f3.svg" width="32" align="left" hspace="10" alt="직관적 1인칭/3인칭 조작 & 절차적 사운드" />
+      <strong>직관적 1인칭/3인칭 조작 & 절차적 사운드</strong><br/><br/>
+      WASD·마우스 조작과 Web Audio API 기반 효과음으로 별도 에셋 다운로드 없이 경쾌한 플레이 경험을 제공합니다.
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f4.svg" width="32" align="left" hspace="10" alt="설치 없는 웹 브라우저 즉시 실행" />
+      <strong>설치 없는 웹 브라우저 즉시 실행</strong><br/><br/>
+      Vite 정적 번들과 GitHub Pages 자동 배포를 통해 교실 PC나 노트북에서 링크 클릭만으로 바로 플레이합니다.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🏗️ 아키텍처 및 워크플로
+
+<div align="center">
+
+![Safety Craft · 세이프티 크래프트 Architecture & Workflow](./docs/assets/architecture.svg)
+
+</div>
+
+---
+
+## 📖 상세 안내 및 가이드
 
 ## 📸 인게임 스크린샷 (Screenshots)
 
