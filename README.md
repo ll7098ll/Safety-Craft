@@ -9,7 +9,7 @@
 
 ![Three.js](https://img.shields.io/badge/Three.js-3D_Voxel_Engine-000000?style=flat-square&logo=threedotjs&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-Static_Build-646CFF?style=flat-square&logo=vite&logoColor=white) ![Genre](https://img.shields.io/badge/Genre-Safety_EduGame-EA580C?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-EA580C?style=flat-square)](./LICENSE) [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-EA580C?style=flat-square&logo=githubpages&logoColor=white)](https://ll7098ll.github.io/Safety-Craft/)
 
-[🌐 라이브 데모](https://ll7098ll.github.io/Safety-Craft/) · [✨ 핵심 기능](#-핵심-기능) · [🏗️ 아키텍처 & 흐름](#️-아키텍처-및-워크플로) · [📖 상세 문서](#-상세-안내-및-가이드)
+[🌐 라이브 데모](https://ll7098ll.github.io/Safety-Craft/) · [✨ 핵심 기능](#-핵심-기능) · [🔄 아키텍처](#-아키텍처-및-워크플로) · [🚀 빠른 시작](#-빠른-시작-및-설치) · [📁 프로젝트 구조](#-프로젝트-구조)
 
 </div>
 
@@ -46,7 +46,7 @@
 
 ---
 
-## 🏗️ 아키텍처 및 워크플로
+## 🔄 아키텍처 및 워크플로
 
 <div align="center">
 
@@ -55,8 +55,6 @@
 </div>
 
 ---
-
-## 📖 상세 안내 및 가이드
 
 ## 📸 인게임 스크린샷 (Screenshots)
 
@@ -86,7 +84,7 @@
 
 ---
 
-## ✨ 핵심 특징 (Key Features)
+## 🧩 게임플레이 세부 특징
 
 ### 1. 정통 마인크래프트 1:1 감성 복셀 엔진
 - **16x16 픽셀아트 텍스처**: 잔디, 흙, 돌, 원목, 잎사귀, 화로 등 마인크래프트 고유의 비주얼 재현
