@@ -7,7 +7,7 @@
 **3D 복셀 기반 초등 캠핑 안전 서바이벌 교육 게임**  
 *3D Voxel Camping Safety Survival Educational Game built with Three.js*
 
-![Three.js](https://img.shields.io/badge/Three.js-3D_Voxel_Engine-000000?style=flat-square&logo=threedotjs&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-Static_Build-646CFF?style=flat-square&logo=vite&logoColor=white) ![Genre](https://img.shields.io/badge/Genre-Safety_EduGame-EA580C?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-EA580C?style=flat-square)](./LICENSE) [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-EA580C?style=flat-square&logo=githubpages&logoColor=white)](https://ll7098ll.github.io/Safety-Craft/)
+![Three.js](https://img.shields.io/badge/Three.js-3D_Voxel_Engine-000000?style=flat-square&logo=threedotjs&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-Static_Build-646CFF?style=flat-square&logo=vite&logoColor=white) ![Genre](https://img.shields.io/badge/Genre-Safety_EduGame-EA580C?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-EA580C?style=flat-square)](./LICENSE) [![Deploy](https://github.com/ll7098ll/Safety-Craft/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/ll7098ll/Safety-Craft/actions/workflows/deploy-pages.yml) [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-EA580C?style=flat-square&logo=githubpages&logoColor=white)](https://ll7098ll.github.io/Safety-Craft/)
 
 [🌐 라이브 데모](https://ll7098ll.github.io/Safety-Craft/) · [✨ 핵심 기능](#-핵심-기능) · [🔄 아키텍처](#-아키텍처-및-워크플로) · [🚀 빠른 시작](#-빠른-시작-및-설치) · [📁 프로젝트 구조](#-프로젝트-구조)
 
@@ -25,14 +25,14 @@
       Three.js로 구현한 텐트·모닥불·계곡·숲 지형과 낮·밤 조명 전환 속에서 몰입감 있게 캠핑장을 탐험합니다.
     </td>
     <td width="50%" valign="top">
-      <img src="./docs/assets/icons/f2.svg" width="32" align="left" hspace="10" alt="상황별 캠핑 안전 미션 & 퀴즈 시스템" />
+      <img src="./docs/assets/icons/f2.svg" width="32" align="left" hspace="10" alt="상황별 캠핑 안전 미션 &amp; 퀴즈 시스템" />
       <strong>상황별 캠핑 안전 미션 & 퀴즈 시스템</strong><br/><br/>
       모닥불 소화, 텐트 일산화탄소 환기, 계곡 급류 대피, 야생동물 대처 등 핵심 안전 수칙을 게임 미션으로 체득합니다.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="./docs/assets/icons/f3.svg" width="32" align="left" hspace="10" alt="직관적 1인칭/3인칭 조작 & 절차적 사운드" />
+      <img src="./docs/assets/icons/f3.svg" width="32" align="left" hspace="10" alt="직관적 1인칭/3인칭 조작 &amp; 절차적 사운드" />
       <strong>직관적 1인칭/3인칭 조작 & 절차적 사운드</strong><br/><br/>
       WASD·마우스 조작과 Web Audio API 기반 효과음으로 별도 에셋 다운로드 없이 경쾌한 플레이 경험을 제공합니다.
     </td>
@@ -135,8 +135,8 @@
 ### 방법 2. npm 수동 실행
 ```bash
 # 1. 저장소 복제
-git clone https://github.com/your-username/safety-craft.git
-cd safety-craft
+git clone https://github.com/ll7098ll/Safety-Craft.git
+cd Safety-Craft
 
 # 2. 패키지 설치
 npm install

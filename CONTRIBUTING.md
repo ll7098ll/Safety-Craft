@@ -12,8 +12,8 @@
    - npm `v9.0.0` 이상
 2. **저장소 포크 및 복제**:
    ```bash
-   git clone https://github.com/your-username/safety-craft.git
-   cd safety-craft
+   git clone https://github.com/your-username/Safety-Craft.git
+   cd Safety-Craft
    ```
 3. **의존성 설치 및 로컬 서버 실행**:
    ```bash
@@ -88,4 +88,4 @@ refactor(hud): implement dirty checking for DOM updates
 
 ---
 
-기타 문의사항이나 아이디어가 있으시면 언제든 [GitHub Issues](https://github.com/your-username/block-camp-safety-hero/issues)를 통해 제안해 주세요!
+기타 문의사항이나 아이디어가 있으시면 언제든 [GitHub Issues](https://github.com/ll7098ll/Safety-Craft/issues)를 통해 제안해 주세요!
