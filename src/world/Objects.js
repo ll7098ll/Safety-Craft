@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { CO_ASSEMBLY } from '../gameplay/coSafety.js';
 import { textures } from './Textures.js';
 
 export class CampingObjects {
@@ -49,6 +50,7 @@ export class CampingObjects {
 
     // 4. 텐트 내부의 위험한 숯불 화로 (미션 3 대상)
     this.createDangerousTentHeater(2, 0.2, -2);
+    this.createCOAssemblyMarker();
 
     // 5. 바깥 야외 바비큐존 및 과대불판 가스버너 & 화로대 (미션 4 대상)
     this.createBBQArea(5, 0, -2.5);
@@ -163,7 +165,7 @@ export class CampingObjects {
     tentGroup.add(rightWall);
 
     // 텐트 뒷벽 (z = -1.5 relative to tentGroup, world z = -3.5)
-    // 퀘스트매니저에서 ventPos = (2, 1.6, -3.5) 로 체크함!
+    // 예방 교육용 시각 요소
     const backWallGeom = new THREE.BufferGeometry();
     const bW = tentWidth / 2;
     const bH = tentH;
@@ -185,7 +187,7 @@ export class CampingObjects {
     const backWall = new THREE.Mesh(backWallGeom, this.materials.tent_dark);
     tentGroup.add(backWall);
 
-    // 후면 환기창 벤틸레이션 (미션 3 환기창 열기 대상: z = -1.52)
+    // 후면 환기창 (장식: 응급 상황에서 아이가 조작하지 않음)
     const ventWindow = new THREE.Mesh(
       new THREE.BoxGeometry(0.7, 0.45, 0.05),
       new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.7 })
@@ -195,13 +197,13 @@ export class CampingObjects {
     this.ventWindow = ventWindow;
     this.isVentOpen = false;
 
-    // 텐트 내부 천장 중앙 CO 경보기 (미션 3 설치 대상)
+    // 예방 단계에서 미리 구비된 경보기 (가스를 제거하지 않음)
     const coDetector = new THREE.Mesh(
       new THREE.BoxGeometry(0.25, 0.25, 0.08),
       this.materials.co_detector
     );
     coDetector.position.set(0, 1.5, -0.4);
-    coDetector.visible = false;
+    coDetector.visible = true;
     tentGroup.add(coDetector);
     this.coDetector = coDetector;
 
@@ -451,6 +453,22 @@ export class CampingObjects {
     this.tentHeater = heaterGroup;
     this.scene.add(heaterGroup);
     this.isHeaterInsideTent = true;
+    this.coRespondersCleared = false;
+  }
+
+  // Open-air meeting point near the entrance mentor, well away from the tent.
+  createCOAssemblyMarker() {
+    const marker = new THREE.Group();
+    marker.position.set(CO_ASSEMBLY.x, 0.08, CO_ASSEMBLY.z);
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(CO_ASSEMBLY.radius - 0.15, CO_ASSEMBLY.radius, 36),
+      new THREE.MeshBasicMaterial({ color: 0x26ef80, side: THREE.DoubleSide })
+    );
+    ring.rotation.x = -Math.PI / 2;
+    marker.add(ring);
+    marker.visible = false;
+    this.scene.add(marker);
+    this.coAssemblyMarker = marker;
   }
 
   // 야외 바비큐존 및 과대불판 가스버너 & 화로대 (에피소드 4 대상)

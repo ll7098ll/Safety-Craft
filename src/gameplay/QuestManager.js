@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { sounds } from '../audio/SoundManager.js';
+import { isInTentArea, isAtCOAssembly } from './coSafety.js';
 
 export class QuestManager {
   constructor(campingObjects, voxelWorld, safetyGauge, wildBoar, dayNightCycle, rpgSystem = null) {
@@ -36,11 +37,11 @@ export class QuestManager {
       {
         id: 'co_hazard',
         title: '에피소드 3: 위기 발생! 텐트 속 일산화탄소 악몽',
-        desc: '텐트 안 숯불 난로를 밖으로 꺼내고, 환기창을 열고, 핫바 3번 [CO 경보기]를 천장에 설치하세요!',
+        desc: '텐트에 들어가지 마세요! 캠핑장 입구 도토리 대장 옆 초록색 야외 대피 구역에서 어른에게 알리고 119 신고를 연습하세요.',
         steps: [
-          '숯불 난로를 텐트 밖으로 꺼내기',
-          '텐트 환기창(벤틸레이션) 열기',
-          '[CO 경보기] 들고 텐트 천장에 설치'
+          '입구 도토리 대장 옆 초록색 야외 대피 구역으로 이동',
+          '야외에서 어른에게 위험 알리기',
+          '119 모의 신고 · 재진입하지 않기'
         ],
         advancement: '맑은 공기를 찾아서',
         advIcon: '🚨',
@@ -82,9 +83,9 @@ export class QuestManager {
       }
     ];
 
-    this.heaterMoved = false;
-    this.ventOpened = false;
-    this.detectorInstalled = false;
+    this.coEvacuated = false;
+    this.coAdultAlerted = false;
+    this.coReported = false;
 
     this.panReplaced = false;
     this.extinguisherChecked = false;
@@ -147,43 +148,23 @@ export class QuestManager {
       }
     }
 
-    // 에피소드 3: 일산화탄소 위기
+    // 에피소드 3: 아이가 위험 장소에서 직접 조치하지 않고 야외에서 도움 요청
     if (q.id === 'co_hazard') {
-      // 1) 숯불 난로 빼내기
-      if (!this.heaterMoved) {
-        const heaterPos = this.campingObjects.tentHeater.position;
-        if (playerPos.distanceTo(heaterPos) < 1.8) {
-          return {
-            text: '[우클릭] 숯불 난로를 텐트 밖으로 꺼내기!',
-            action: () => this.moveHeaterOut()
-          };
-        }
+      if (isInTentArea(playerPos)) {
+        return {
+          text: '[위험!] 텐트에 들어가지 말고 즉시 야외로 대피하세요!',
+          action: () => this.onNotice?.('난로·환기창·경보기에 손대지 말고 입구의 야외 대피 구역으로 이동하세요!', 'warning')
+        };
       }
-      // 2) 환기창 열기
-      if (!this.ventOpened) {
-        const ventPos = new THREE.Vector3(2, 1.6, -3.5);
-        if (playerPos.distanceTo(ventPos) < 2.0) {
-          return {
-            text: '[우클릭] 텐트 환기창(벤틸레이션) 활짝 열기',
-            action: () => this.openVent()
-          };
+      if (isAtCOAssembly(playerPos)) {
+        if (!this.coEvacuated) {
+          return { text: '[우클릭] 야외 대피 구역 도착 확인', action: () => this.confirmCOEvacuation(playerPos) };
         }
-      }
-      // 3) CO 경보기 설치
-      if (!this.detectorInstalled && this.heaterMoved && this.ventOpened) {
-        const tentCenter = new THREE.Vector3(2, 1.4, -2);
-        if (playerPos.distanceTo(tentCenter) < 2.2) {
-          if (heldId === 'co_detector') {
-            return {
-              text: '[우클릭] 손에 든 [CO 경보기]를 텐트 천장에 설치!',
-              action: () => this.installDetector(heldItem)
-            };
-          } else {
-            return {
-              text: '[!] 핫바에서 [CO 경보기](3번)를 손에 들고 우클릭하세요!',
-              action: () => this.notifyItemRequired('CO 경보기(3번)')
-            };
-          }
+        if (!this.coAdultAlerted) {
+          return { text: '[우클릭] 도토리 대장(어른)에게 위험 알리기', action: () => this.alertCOAdult(playerPos) };
+        }
+        if (!this.coReported) {
+          return { text: '[우클릭] 119 모의 신고 · 재진입하지 않기', action: () => this.reportCOEmergency(playerPos) };
         }
       }
     }
@@ -319,55 +300,49 @@ export class QuestManager {
       this.safetyGauge.addScore(15);
       this.triggerAdvancement(1);
       this.completeQuest(1);
+      if (this.campingObjects.coAssemblyMarker) this.campingObjects.coAssemblyMarker.visible = true;
 
       if (this.onGuideMessage) {
-        this.onGuideMessage("큰일 났어!! 텐트 안이 춥다고 안에 숯불 난로를 켜두었대! 일산화탄소 중독으로 쓰러질 수 있어! 당장 텐트로 들어가 난로를 꺼내줘!");
+        this.onGuideMessage("일산화탄소 위험이 있어! 텐트에 들어가지 말고 캠핑장 입구 도토리 대장 옆 초록색 야외 대피 구역으로 이동해. 어른에게 알리고 119에 신고하자!");
       }
     }
   }
 
-  moveHeaterOut() {
+  // Every step rechecks position and sequence; entering the hazard never earns points.
+  canActOnCO(position) {
+    return this.getCurrentQuest()?.id === 'co_hazard' && isAtCOAssembly(position) && !isInTentArea(position);
+  }
+
+  confirmCOEvacuation(position) {
+    if (!this.canActOnCO(position) || this.coEvacuated) return;
     sounds.playPlace();
-    this.heaterMoved = true;
+    this.coEvacuated = true;
+    this.quests[2].steps[0] = '✅ 야외 대피 구역 도착';
+    this.onNotice?.('잘했어요! 안전한 야외에서 어른에게 위험을 알려요.', 'success');
+  }
+
+  alertCOAdult(position) {
+    if (!this.canActOnCO(position) || !this.coEvacuated || this.coAdultAlerted) return;
+    sounds.playPlace();
+    this.coAdultAlerted = true;
+    this.quests[2].steps[1] = '✅ 어른에게 위험 알림';
+    this.onNotice?.('어른에게 알렸어요. 이제 안전한 곳에서 119 신고를 연습하고, 구조대가 허락할 때까지 돌아가지 않아요.', 'success');
+  }
+
+  reportCOEmergency(position) {
+    if (!this.canActOnCO(position) || !this.coAdultAlerted || this.coReported) return;
+    sounds.playPlace();
+    this.coReported = true;
+    this.quests[2].steps[2] = '✅ 119 모의 신고 · 재진입하지 않기';
+    // Fictional responders handle the hazard between episodes; no real call is placed.
+    this.campingObjects.coRespondersCleared = true;
     this.campingObjects.isHeaterInsideTent = false;
-    this.campingObjects.tentHeater.position.set(2, 0, -4.5);
-    const q = this.quests[2];
-    q.steps[0] = '✅ 숯불 난로 텐트 밖 이동 완료';
-
-    if (this.onNotice) {
-      this.onNotice("숯불 난로를 밖으로 꺼냈습니다! 텐트 안 난로는 절대 금지!", "success");
-    }
-  }
-
-  openVent() {
-    sounds.playPlace();
-    this.ventOpened = true;
-    this.campingObjects.isVentOpen = true;
-    this.campingObjects.ventWindow.rotation.x = -Math.PI / 4;
-    const q = this.quests[2];
-    q.steps[1] = '✅ 텐트 환기창(벤틸레이션) 개방 완료';
-
-    if (this.onNotice) {
-      this.onNotice("환기창을 열었습니다! 공기가 환기됩니다. 이제 3번 [CO 경보기]를 천장에 달아주세요!", "success");
-    }
-  }
-
-  installDetector(heldItem) {
-    sounds.playPlace();
-    this.detectorInstalled = true;
-    this.campingObjects.coDetector.visible = true;
-    if (heldItem && heldItem.count > 0) heldItem.count--;
-
-    const q = this.quests[2];
-    q.steps[2] = '✅ 천장 [CO 경보기] 설치 완료';
-
+    if (this.campingObjects.tentHeater) this.campingObjects.tentHeater.visible = false;
+    if (this.campingObjects.coAssemblyMarker) this.campingObjects.coAssemblyMarker.visible = false;
     this.safetyGauge.addScore(20);
     this.triggerAdvancement(2);
     this.completeQuest(2);
-
-    if (this.onGuideMessage) {
-      this.onGuideMessage("휴, 살았다! 이제 바깥 바비큐 테이블로 가봐! 버너에 부탄가스를 덮은 위험한 '과대 불판'이 올려져 있어!");
-    }
+    this.onGuideMessage?.('대피·어른에게 알리기·119 모의 신고 완료! 실제 상황에서는 구조대가 안전하다고 할 때까지 절대 텐트에 들어가지 마. 게임에서는 구조대가 위험을 처리했어. 이제 야외 바비큐 구역의 다음 훈련을 시작하자!');
   }
 
   replaceOverheatPan() {

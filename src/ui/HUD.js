@@ -136,7 +136,7 @@ export class HUD {
               <span class="g-num">3</span>
               <div>
                 <strong>텐트 안 난로/숯불 절대 금지! (일산화탄소 중독)</strong>
-                <p>밀폐된 텐트 안에서 숯불이나 난로를 켜면 일산화탄소가 차올라 매우 위험해요! 환기창을 열고 일산화탄소 경보기를 꼭 챙겨요.</p>
+                <p>텐트 안에서 숯불이나 연료를 태우는 난로를 사용하지 않아요. 일산화탄소가 의심되면 즉시 야외로 대피하고 어른에게 알려 119에 신고해요. 구조대가 허락할 때까지 들어가지 않아요. 경보기는 위험을 알려 줄 뿐 가스를 없애지 못해요.</p>
               </div>
             </div>
             <div class="guide-item">
@@ -332,7 +332,7 @@ export class HUD {
     }
 
     // 2) CO 일산화탄소 중독 효과 (Dirty Checking)
-    const isNausea = this.safetyGauge.coDanger > 40;
+    const isNausea = this.safetyGauge.coExposed && this.safetyGauge.coDanger > 40;
     if (this.lastState.isNausea !== isNausea) {
       this.lastState.isNausea = isNausea;
       if (isNausea) {

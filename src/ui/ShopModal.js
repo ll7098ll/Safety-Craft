@@ -120,17 +120,10 @@ export class ShopModal {
             id: 'fresh_stew',
             name: '모닥불 산채 스튜',
             icon: '🍲',
-            desc: '신선한 야생 약초로 끓여 폐를 정화합니다. 60초간 일산화탄소 위험도 50% 차단!',
+            desc: '따뜻한 식사로 캠핑의 즐거움을 더해요. 게임 경험치 20을 얻습니다.',
             cost: 45,
             onBuy: () => {
-              this.rpgSystem.applyBuff(
-                'co_shield',
-                '청정 호흡 보호',
-                '🍲',
-                60,
-                () => {},
-                () => {}
-              );
+              this.rpgSystem.addXP(20);
             }
           },
           {

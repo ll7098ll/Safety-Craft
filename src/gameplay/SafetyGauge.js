@@ -1,4 +1,5 @@
 import { sounds } from '../audio/SoundManager.js';
+import { isInTentArea } from './coSafety.js';
 
 export class SafetyGauge {
   constructor() {
@@ -12,6 +13,7 @@ export class SafetyGauge {
     this.wildlifeDanger = 65;// 음식물 방치 야생동물 위험
 
     this.alarmCooldown = 0;
+    this.coExposed = false;
   }
 
   addScore(amount) {
@@ -19,26 +21,18 @@ export class SafetyGauge {
   }
 
   update(delta, playerPos, campingObjects) {
-    // 텐트 중심 위치: (2, -2)
-    const distToTent = Math.hypot(playerPos.x - 2, playerPos.z - (-2));
-    const isInsideTent = distToTent < 1.4 && playerPos.y < 1.6;
-
-    // 텐트 안 난로가 아직 있고, 플레이어가 텐트 안에 있으면 CO 위험 경고!
-    if (campingObjects.isHeaterInsideTent) {
-      if (isInsideTent) {
-        this.coDanger = Math.min(100, this.coDanger + delta * 15);
-        this.alarmCooldown -= delta;
-        if (this.alarmCooldown <= 0) {
-          sounds.playAlarm();
-          this.alarmCooldown = 1.8;
-        }
+    // The simulated hazard remains until responders clear the area. An alarm
+    // detects CO; it does not remove it. Exposure UI only applies near the tent.
+    this.coExposed = !campingObjects.coRespondersCleared && isInTentArea(playerPos);
+    if (campingObjects.coRespondersCleared) {
+      this.coDanger = 0;
+    } else if (this.coExposed) {
+      this.coDanger = Math.min(100, this.coDanger + delta * 15);
+      this.alarmCooldown -= delta;
+      if (this.alarmCooldown <= 0) {
+        sounds.playAlarm();
+        this.alarmCooldown = 1.8;
       }
-    } else {
-      // 난로를 밖으로 꺼냈으면 환기창과 경보기에 따라 급속 감소
-      let reductionRate = 20;
-      if (campingObjects.isVentOpen) reductionRate += 30;
-      if (campingObjects.coDetector.visible) reductionRate += 30;
-      this.coDanger = Math.max(0, this.coDanger - delta * reductionRate);
     }
 
     // 화재 위험
